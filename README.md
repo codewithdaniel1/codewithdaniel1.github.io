@@ -2,12 +2,12 @@
 
 A personal website for Daniel Peng’s resume, projects, research, open-source contributions, and CTF writeups. It is a lightweight static site built with HTML, CSS, and JavaScript.
 
-The main navigation has four pages: **Home**, **Project**, **Research**, and **CTF & Competition**. Home brings together the introduction and professional experience; Project contains selected work and open-source contributions.
+The main navigation has four pages: **Home**, **Projects**, **Research**, and **Competitions**. Home brings together the introduction and professional experience; Projects contains selected work and open-source contributions.
 
 ## Site map
 
 - `home.html` - **Home**: introduction, experience, education, awards, technical toolkit, and professional profile links.
-- `project.html` - **Project**: selected projects and open-source contributions.
+- `project.html` - **Projects**: selected projects and open-source contributions.
 - `research.html` - research focus areas and future research updates.
 - `competition.html` - NYUSEC team overview and competition cards.
 - `competitions/` - individual competition pages, CTF writeup lists, and the ISACA case study.
