@@ -1,12 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300" role="img" aria-labelledby="title desc">
-  <title id="title">Explainable transaction monitoring</title>
-  <desc id="desc">A transaction path connects accounts beside an evidence panel for analyst review.</desc>
-  <defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#dfe7f0" stroke-width=".7"/></pattern></defs>
-  <rect width="520" height="300" fill="#edf2f8"/><rect width="520" height="300" fill="url(#grid)"/><rect x="34" y="28" width="452" height="244" fill="#ffffff" stroke="#d7dfe9"/>
-  <text x="54" y="54" fill="#172438" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1.3">TRANSACTION REVIEW / EXPLAINABLE SIGNALS</text><path d="M54 68h412" stroke="#d7dfe9"/>
-  <g fill="none" stroke="#aabbd0" stroke-width="1.5"><path d="m94 145 93-42 90 48 84-42"/><path d="m94 145 93 66 90-60 84 43"/><path d="m187 103 0 108"/></g><path d="m94 145 93-42 90 48 84-42" fill="none" stroke="#167d8d" stroke-width="2.5"/>
-  <g fill="#245486" stroke="#ffffff" stroke-width="5"><circle cx="94" cy="145" r="11"/><circle cx="187" cy="103" r="10"/><circle cx="187" cy="211" r="9"/><circle cx="277" cy="151" r="12"/><circle cx="361" cy="109" r="10"/><circle cx="361" cy="194" r="9"/></g><circle cx="277" cy="151" r="4" fill="#167d8d"/>
-  <path d="M390 83v160" stroke="#d7dfe9"/><text x="408" y="101" fill="#245486" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing=".7">REVIEW SIGNALS</text>
-  <g fill="#46566a" font-family="DM Sans,Arial,sans-serif" font-size="10"><text x="408" y="129">Transaction path</text><text x="408" y="159">Network context</text><text x="408" y="189">Model explanation</text><text x="408" y="219">Analyst review</text></g>
-  <g stroke-linecap="round" stroke-width="4"><path d="M408 139h57" stroke="#597493"/><path d="M408 169h39" stroke="#167d8d"/><path d="M408 199h49" stroke="#597493"/><path d="M408 229h31" stroke="#167d8d"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300" role="img" aria-labelledby="title description">
+  <title id="title">AML transaction-monitoring pipeline</title>
+  <desc id="description">Synthetic SAML-D transactions are split chronologically and profiled with past-only features. Rules, Isolation Forest, and counterparty networks contribute signals alongside base features to three alternative classifiers. The selected XGBoost model feeds the alert coverage audit and model explanations.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0l8 4-8 4z" fill="#597493"/>
+    </marker>
+  </defs>
+  <rect width="520" height="300" fill="#f5f7fa"/>
+  <text x="22" y="30" fill="#172438" font-family="Arial,sans-serif" font-size="19" font-weight="700">AML transaction-monitoring pipeline</text>
+  <path d="M22 41H498" stroke="#d7dfe9"/>
+
+  <g fill="none" stroke="#597493" stroke-width="1.6" marker-end="url(#arrow)">
+    <path d="M260 88v7H93v9"/>
+    <path d="M260 88v16"/>
+    <path d="M260 95h167v9"/>
+    <path d="M93 141v9h167v9"/>
+    <path d="M260 141v18"/>
+    <path d="M427 141v9H260" marker-end="none"/>
+    <path d="M260 190v17"/>
+    <path d="M260 239v17"/>
+  </g>
+
+  <g stroke="#c1cfe0" stroke-width="1">
+    <rect x="22" y="53" width="476" height="35" rx="4" fill="#ffffff"/>
+    <rect x="22" y="105" width="142" height="36" rx="4" fill="#ffffff"/>
+    <rect x="189" y="105" width="142" height="36" rx="4" fill="#ffffff"/>
+    <rect x="356" y="105" width="142" height="36" rx="4" fill="#ffffff"/>
+    <rect x="98" y="159" width="324" height="31" rx="4" fill="#eaf0f6"/>
+    <rect x="22" y="207" width="476" height="32" rx="4" fill="#ffffff"/>
+    <rect x="22" y="256" width="476" height="31" rx="4" fill="#edf6f7" stroke="#8bbbc2"/>
+  </g>
+
+  <g text-anchor="middle" fill="#172438" font-family="Arial,sans-serif" font-size="13" font-weight="700">
+    <text x="260" y="68">Synthetic SAML-D transactions</text>
+    <text x="93" y="127">Fixed rules</text>
+    <text x="260" y="127">Isolation Forest</text>
+    <text x="427" y="127">Account network</text>
+    <text x="260" y="179">Track signals + past-only and base features</text>
+    <text x="260" y="227">Time-based comparison: Logistic regression · XGBoost · EBM</text>
+    <text x="260" y="276" fill="#145865">Selected XGBoost: alerts, coverage audit, and explanations</text>
+  </g>
+  <text x="260" y="82" text-anchor="middle" fill="#46566a" font-family="Arial,sans-serif" font-size="11">Chronological training, validation, and test split</text>
 </svg>

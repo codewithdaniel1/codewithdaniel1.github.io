@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=logo-theme" />
+  <link rel="stylesheet" href="styles.css?v=open-source-logos" />
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -33,103 +33,201 @@
   <main class="inner-main" id="main">
     <header class="inner-hero wrap">
       <h1>Projects<span class="period">.</span></h1>
-      <p class="lead">Selected work across cybersecurity, AI, data, and open source.</p>
+      <p class="lead">Explore public threat intelligence, try a NYC taxi-time estimator, or see how I profile a dataset before modeling.</p>
     </header>
     <nav class="page-nav wrap" aria-label="Jump to">
       <span>Jump to</span>
       <a href="#work">Selected work</a>
       <a href="#open-source">Open source</a>
     </nav>
-    <section class="work-section wrap" id="work" aria-labelledby="work-title">
-      <div class="section-heading">
-        <div><h2 id="work-title">Selected work</h2><p>Projects across cybersecurity, AI, and data.</p></div>
+    <section class="work-section wrap" id="work" aria-label="Selected work">
+      <div class="project-grid" id="project-index">
+        <article aria-labelledby="atlas-title">
+          <h2 id="atlas-title">Cyber Actor Atlas</h2>
+          <p>Search actor names, aliases, and tags, then follow the source for each entry. The map groups publicly attributed origins, and the dataset is available as CSV or JSON.</p>
+          <figure class="project-figure">
+            <img src="assets/projects/atlas-live.webp" width="1280" height="800" alt="The Cyber Actor Atlas with a world map of clustered actor locations, category filters, and a list of sourced actor profiles." />
+            <figcaption>The public-attribution view groups documented actor origins on a world map.</figcaption>
+          </figure>
+          <div class="project-actions">
+            <a class="under-link" href="https://cyberactoratlas.pages.dev/" target="_blank" rel="noopener noreferrer">Explore the live atlas</a>
+          </div>
+        </article>
+        <article aria-labelledby="cyberslm-title">
+          <h2 id="cyberslm-title">CyberSLM</h2>
+          <p>An applied cryptography model project with a fine-tuning pipeline and portable artifacts for Transformers and local runtimes.</p>
+          <figure class="project-figure">
+            <img src="assets/projects/cyberslm.svg?v=architecture" width="520" height="300" alt="Experimental cryptography data and Gemma 3 4B feed Unsloth fine-tuning. The resulting adapter is merged into Safetensors with a GGUF export path for local runtimes." loading="lazy" decoding="async" />
+            <figcaption><a class="inline-link" href="https://github.com/codewithdaniel1/CyberSLM#artifact-flow" target="_blank" rel="noopener noreferrer">Model artifact flow</a> from fine-tuning to portable checkpoints.</figcaption>
+          </figure>
+          <div class="project-actions">
+            <a class="under-link" href="https://github.com/codewithdaniel1/CyberSLM" target="_blank" rel="noopener noreferrer">View CyberSLM on GitHub</a>
+          </div>
+        </article>
+        <article aria-labelledby="taxi-minute-title">
+          <h2 id="taxi-minute-title">Taxi-Minute</h2>
+          <p>Drop two pins to estimate a NYC taxi trip. A LightGBM model trained on public TLC records runs in your browser.</p>
+          <figure class="project-figure">
+            <img src="assets/projects/taxi-minute-result.webp" width="1080" height="780" alt="Taxi-Minute showing an example ride-time estimate between Times Square and LaGuardia Airport alongside the NYC map." loading="lazy" decoding="async" />
+            <figcaption>Example estimate from Times Square to LaGuardia Airport.</figcaption>
+          </figure>
+          <div class="project-actions">
+            <a class="under-link" href="https://codewithdaniel1.github.io/taxi-minute/" target="_blank" rel="noopener noreferrer">Try Taxi-Minute</a>
+            <a class="inline-link" href="https://github.com/codewithdaniel1/taxi-minute" target="_blank" rel="noopener noreferrer">View Taxi-Minute on GitHub</a>
+          </div>
+        </article>
+        <article aria-labelledby="noweda-title">
+          <h2 id="noweda-title">NowEDA</h2>
+          <p>Profile a pandas DataFrame with <code>df.eda</code> to check missing values, duplicates, and column types before modeling.</p>
+          <figure class="project-figure">
+            <img src="assets/projects/noweda-docs.webp" width="1080" height="780" alt="The published NowEDA documentation showing Python commands for profiling data, generating charts, and exploring a prediction target." loading="lazy" decoding="async" />
+            <figcaption>Getting started in the NowEDA documentation.</figcaption>
+          </figure>
+          <div class="project-actions">
+            <a class="under-link" href="https://pypi.org/project/noweda/" target="_blank" rel="noopener noreferrer">View NowEDA on PyPI</a>
+            <a class="inline-link" href="https://codewithdaniel1.github.io/NowEDA/" target="_blank" rel="noopener noreferrer">Documentation</a>
+          </div>
+        </article>
+        <article aria-labelledby="cyberworkbench-title">
+          <h2 id="cyberworkbench-title">CyberWorkbench</h2>
+          <p>File, network, and note-taking utilities for security research and CTF practice.</p>
+          <figure class="project-figure">
+            <img src="assets/projects/cyberworkbench.svg?v=logo-theme" width="520" height="300" alt="Diagram of the workbench organized into file, network, notes, and utility panels." loading="lazy" decoding="async" />
+            <figcaption>File, network, notes, and utility modules.</figcaption>
+          </figure>
+          <div class="project-actions">
+            <a class="under-link" href="https://github.com/codewithdaniel1/CyberWorkbench" target="_blank" rel="noopener noreferrer">View CyberWorkbench on GitHub</a>
+          </div>
+        </article>
+        <article aria-labelledby="lateral-title">
+          <h2 id="lateral-title">Lateral Movement Detection</h2>
+          <p>Map authentication events between hosts and examine unusual paths over time.</p>
+          <figure class="project-figure">
+            <img src="assets/projects/lateral-movement.svg?v=logo-theme" width="520" height="300" alt="Authentication event graph highlighting an unusual route between hosts." loading="lazy" decoding="async" />
+            <figcaption>An authentication path highlighted across three hosts.</figcaption>
+          </figure>
+          <div class="project-actions">
+            <a class="under-link" href="https://github.com/codewithdaniel1/lateral-movement-detection" target="_blank" rel="noopener noreferrer">View Lateral Movement Detection on GitHub</a>
+          </div>
+        </article>
+        <article aria-labelledby="aml-title">
+          <h2 id="aml-title">Explainable AML Monitoring</h2>
+          <p>Compare three classifiers for prioritizing synthetic transactions using rule, anomaly, and account-network signals.</p>
+          <figure class="project-figure">
+            <img src="assets/projects/explainable-aml.svg?v=architecture" width="520" height="300" alt="Synthetic transactions, split chronologically, feed three detection tracks. Their signals and base features feed three classifiers. The selected XGBoost model produces alerts for coverage analysis and explanation." loading="lazy" decoding="async" />
+            <figcaption><a class="inline-link" href="https://github.com/codewithdaniel1/Explainable-AML-Transaction-Monitoring/blob/main/docs/PROJECT_GUIDE.md#architecture-at-a-glance" target="_blank" rel="noopener noreferrer">Notebook architecture</a> from detection signals to alert review.</figcaption>
+          </figure>
+          <div class="project-actions">
+            <a class="under-link" href="https://github.com/codewithdaniel1/Explainable-AML-Transaction-Monitoring" target="_blank" rel="noopener noreferrer">View AML Monitoring on GitHub</a>
+          </div>
+        </article>
+        <article aria-labelledby="cyber-defense-title">
+          <h2 id="cyber-defense-title">Explainable Cyber Threat Defense Workbench</h2>
+          <p>Compare risk and novelty rankings for network flows when reviewers can inspect only a fixed share of records.</p>
+          <figure class="project-figure">
+            <img src="assets/projects/explainable-cyber-threat-defense.svg?v=logo-theme" width="520" height="300" alt="Known-risk and novelty rankings feed into a queue with a fixed review budget." loading="lazy" decoding="async" />
+            <figcaption>Two sources of alerts share one fixed review budget.</figcaption>
+          </figure>
+          <div class="project-actions">
+            <a class="under-link" href="https://github.com/codewithdaniel1/Explainable-Cyber-Threat-Defense-Workbench" target="_blank" rel="noopener noreferrer">View Threat Defense Workbench on GitHub</a>
+          </div>
+        </article>
+      </div>
+      <div class="page-actions">
         <a class="under-link" href="https://github.com/codewithdaniel1?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories</a>
       </div>
-      <article class="featured-project" aria-labelledby="atlas-title">
-        <div class="featured-project-copy">
-          <p class="project-category">FEATURED PROJECT · THREAT INTELLIGENCE</p>
-          <h3 id="atlas-title"><a href="https://cyberactoratlas.pages.dev/" target="_blank" rel="noopener noreferrer">Cyber Actor Atlas</a></h3>
-          <p>An interactive map and dataset for exploring cyber actors described in public reporting.</p>
-          <a class="under-link" href="https://cyberactoratlas.pages.dev/" target="_blank" rel="noopener noreferrer">Explore the atlas</a>
-        </div>
-        <figure class="atlas-illustration">
-          <img src="assets/projects/cyber-actor-atlas.svg?v=logo-theme" width="520" height="300" alt="Schematic map connecting cyber actors, reports, campaigns, and sources" />
-          <figcaption>Schematic view of actors, reports, and relationships</figcaption>
-        </figure>
-      </article>
-      <article class="featured-project project-showcase" aria-labelledby="noweda-title">
-        <div class="featured-project-copy"><p class="project-category">DATA TOOLS · EXPLORATORY ANALYSIS</p><h3 id="noweda-title"><a href="https://pypi.org/project/noweda/" target="_blank" rel="noopener noreferrer">NowEDA</a></h3><p>A starting point for exploring a dataset, generating summaries, and spotting quality issues.</p><a class="under-link" href="https://pypi.org/project/noweda/" target="_blank" rel="noopener noreferrer">View on PyPI</a></div>
-        <figure class="atlas-illustration"><img src="assets/projects/noweda.svg?v=logo-theme" width="520" height="300" alt="Dataset profiling schematic with sample rows, completeness bars, and a distribution chart" loading="lazy" /><figcaption>A first look at a dataset’s shape and quality</figcaption></figure>
-      </article>
-      <article class="featured-project project-showcase" aria-labelledby="cyberslm-title">
-        <div class="featured-project-copy"><p class="project-category">AI · SECURITY</p><h3 id="cyberslm-title"><a href="https://github.com/codewithdaniel1/CyberSLM" target="_blank" rel="noopener noreferrer">CyberSLM</a></h3><p>A local language model workspace for cybersecurity tasks.</p><a class="under-link" href="https://github.com/codewithdaniel1/CyberSLM" target="_blank" rel="noopener noreferrer">View on GitHub</a></div>
-        <figure class="atlas-illustration"><img src="assets/projects/cyberslm.svg?v=logo-theme" width="520" height="300" alt="Local AI security workspace schematic with a prompt panel and shield illustration" loading="lazy" /><figcaption>Local model workspace for security analysis</figcaption></figure>
-      </article>
-      <article class="featured-project project-showcase" aria-labelledby="cyberworkbench-title">
-        <div class="featured-project-copy"><p class="project-category">OPEN SOURCE · SECURITY TOOLS</p><h3 id="cyberworkbench-title"><a href="https://github.com/codewithdaniel1/CyberWorkbench" target="_blank" rel="noopener noreferrer">CyberWorkbench</a></h3><p>Utilities for security research and CTF practice, gathered in one workspace.</p><a class="under-link" href="https://github.com/codewithdaniel1/CyberWorkbench" target="_blank" rel="noopener noreferrer">View on GitHub</a></div>
-        <figure class="atlas-illustration"><img src="assets/projects/cyberworkbench.svg?v=logo-theme" width="520" height="300" alt="Security research workbench schematic with modular file, network, notes, and utility panels" loading="lazy" /><figcaption>A modular bench for investigation and practice</figcaption></figure>
-      </article>
-      <article class="featured-project project-showcase" aria-labelledby="lateral-title">
-        <div class="featured-project-copy"><p class="project-category">SECURITY RESEARCH · GRAPH ANALYTICS</p><h3 id="lateral-title"><a href="https://github.com/codewithdaniel1/lateral-movement-detection" target="_blank" rel="noopener noreferrer">Lateral Movement Detection</a></h3><p>Using graph analytics to study unusual behavior in authentication events.</p><a class="under-link" href="https://github.com/codewithdaniel1/lateral-movement-detection" target="_blank" rel="noopener noreferrer">View on GitHub</a></div>
-        <figure class="atlas-illustration"><img src="assets/projects/lateral-movement.svg?v=logo-theme" width="520" height="300" alt="Authentication event graph highlighting an unusual route between hosts" loading="lazy" /><figcaption>Authentication activity mapped across hosts and time</figcaption></figure>
-      </article>
-      <article class="featured-project project-showcase" aria-labelledby="aml-title">
-        <div class="featured-project-copy"><p class="project-category">DATA SCIENCE · FINANCIAL CRIME</p><h3 id="aml-title"><a href="https://github.com/codewithdaniel1/Explainable-AML-Transaction-Monitoring" target="_blank" rel="noopener noreferrer">Explainable AML Monitoring</a></h3><p>Comparing explainable signals for reviewing synthetic transaction activity.</p><a class="under-link" href="https://github.com/codewithdaniel1/Explainable-AML-Transaction-Monitoring" target="_blank" rel="noopener noreferrer">View on GitHub</a></div>
-        <figure class="atlas-illustration"><img src="assets/projects/explainable-aml.svg?v=logo-theme" width="520" height="300" alt="Transaction network schematic paired with an evidence and explanation panel" loading="lazy" /><figcaption>Transaction relationships alongside review evidence</figcaption></figure>
-      </article>
-      <article class="featured-project project-showcase" aria-labelledby="taxi-minute-title">
-        <div class="featured-project-copy"><p class="project-category">MLOPS · NYC TAXI TRIP-TIME PREDICTION</p><h3 id="taxi-minute-title"><a href="https://github.com/codewithdaniel1/taxi-minute" target="_blank" rel="noopener noreferrer">Taxi-Minute</a></h3><p>An end-to-end MLOps project that checks public TLC trip data, evaluates and promotes a LightGBM model, and deploys browser inference through a weekly GitHub Actions pipeline. Users can enter addresses or drop map pins to estimate trip duration.</p><a class="under-link" href="https://github.com/codewithdaniel1/taxi-minute" target="_blank" rel="noopener noreferrer">View on GitHub</a> <span aria-hidden="true">·</span> <a class="under-link" href="https://codewithdaniel1.github.io/taxi-minute/" target="_blank" rel="noopener noreferrer">Try the live website</a></div>
-        <figure class="atlas-illustration"><img src="assets/projects/taxi-minute.svg?v=logo-theme" width="520" height="300" alt="NYC taxi trip records flow through model validation and release to a map-based trip-time prediction" loading="lazy" /><figcaption>TLC data, model checks, and browser-based trip-time prediction</figcaption></figure>
-      </article>
-      <article class="featured-project project-showcase" aria-labelledby="cyber-defense-title">
-        <div class="featured-project-copy"><p class="project-category">SECURITY RESEARCH · NETWORK-FLOW DETECTION</p><h3 id="cyber-defense-title"><a href="https://github.com/codewithdaniel1/Explainable-Cyber-Threat-Defense-Workbench" target="_blank" rel="noopener noreferrer">Explainable Cyber Threat Defense Workbench</a></h3><p>A one-notebook benchmark that withholds UNSW-NB15 attack categories from training and compares known-risk, novelty, and two-lane review queues at fixed budgets.</p><a class="under-link" href="https://github.com/codewithdaniel1/Explainable-Cyber-Threat-Defense-Workbench" target="_blank" rel="noopener noreferrer">View on GitHub</a></div>
-        <figure class="atlas-illustration"><img src="assets/projects/explainable-cyber-threat-defense.svg?v=logo-theme" width="520" height="300" alt="Held-out network-flow attack categories are scored by known-risk and novelty lanes within a fixed review budget" loading="lazy" /><figcaption>Known-risk and novelty rankings share a fixed review budget</figcaption></figure>
-      </article>
     </section>
 
     <section class="inner-section wrap" id="open-source" aria-labelledby="open-source-title">
       <h2 id="open-source-title">Open source</h2>
       <div class="section-content">
         <p>I contribute documentation, examples, and fixes to these projects. <a class="inline-link" href="https://github.com/codewithdaniel1#open-source-contributions" target="_blank" rel="noopener noreferrer">View my GitHub contributions</a>.</p>
-        <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="pr-icon" viewBox="0 0 24 24"><circle cx="6" cy="4" r="2" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="20" r="2" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="20" r="2" stroke="currentColor" stroke-width="1.7"/><path d="M6 6v12M18 18v-7a5 5 0 0 0-5-5h-2m0 0 2.5-2.5M11 6l2.5 2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
         <ul class="open-source-list">
           <li class="open-source-item">
-            <div class="open-source-heading"><svg class="open-source-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><use href="#pr-icon"></use></svg><div><h3>Conda</h3><span class="open-source-repo">conda/conda</span></div></div>
+            <div class="open-source-heading">
+              <img class="open-source-icon" src="assets/open-source/conda.png" alt="" width="26" height="26" loading="lazy" decoding="async" />
+              <div>
+                <h3>Conda</h3>
+                <a class="open-source-repo" href="https://github.com/conda/conda" target="_blank" rel="noopener noreferrer">conda/conda</a>
+              </div>
+            </div>
             <p>Documentation for package specifications, environments, shell activation, channels, and CLI usage.</p>
             <div class="open-source-prs"><span>Pull requests</span><a href="https://github.com/conda/conda/pull/16465" target="_blank" rel="noopener noreferrer" aria-label="Conda pull request 16465">#16465</a><a href="https://github.com/conda/conda/pull/16476" target="_blank" rel="noopener noreferrer" aria-label="Conda pull request 16476">#16476</a><a href="https://github.com/conda/conda/pull/16478" target="_blank" rel="noopener noreferrer" aria-label="Conda pull request 16478">#16478</a><a href="https://github.com/conda/conda/pull/16483" target="_blank" rel="noopener noreferrer" aria-label="Conda pull request 16483">#16483</a><a href="https://github.com/conda/conda/pull/16484" target="_blank" rel="noopener noreferrer" aria-label="Conda pull request 16484">#16484</a><a href="https://github.com/conda/conda/pull/16485" target="_blank" rel="noopener noreferrer" aria-label="Conda pull request 16485">#16485</a><a href="https://github.com/conda/conda/pull/16499" target="_blank" rel="noopener noreferrer" aria-label="Conda pull request 16499">#16499</a><a href="https://github.com/conda/conda/pull/16599" target="_blank" rel="noopener noreferrer" aria-label="Conda pull request 16599">#16599</a><a href="https://github.com/conda/conda/pull/16628" target="_blank" rel="noopener noreferrer" aria-label="Conda pull request 16628">#16628</a></div>
           </li>
           <li class="open-source-item">
-            <div class="open-source-heading"><svg class="open-source-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><use href="#pr-icon"></use></svg><div><h3>Docker</h3><span class="open-source-repo">docker/docs</span></div></div>
+            <div class="open-source-heading">
+              <img class="open-source-icon" src="assets/open-source/docker.png" alt="" width="26" height="26" loading="lazy" decoding="async" />
+              <div>
+                <h3>Docker</h3>
+                <a class="open-source-repo" href="https://github.com/docker/docs" target="_blank" rel="noopener noreferrer">docker/docs</a>
+              </div>
+            </div>
             <p>Documentation for restart behavior, NVIDIA GPU access, and exporter formats.</p>
             <div class="open-source-prs"><span>Pull requests</span><a href="https://github.com/docker/docs/pull/25689" target="_blank" rel="noopener noreferrer" aria-label="Docker pull request 25689">#25689</a><a href="https://github.com/docker/docs/pull/25690" target="_blank" rel="noopener noreferrer" aria-label="Docker pull request 25690">#25690</a><a href="https://github.com/docker/docs/pull/25698" target="_blank" rel="noopener noreferrer" aria-label="Docker pull request 25698">#25698</a></div>
           </li>
           <li class="open-source-item">
-            <div class="open-source-heading"><svg class="open-source-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><use href="#pr-icon"></use></svg><div><h3>OpenCTI</h3><span class="open-source-repo">OpenCTI-Platform/opencti</span></div></div>
+            <div class="open-source-heading">
+              <img class="open-source-icon" src="assets/open-source/opencti.png" alt="" width="26" height="26" loading="lazy" decoding="async" />
+              <div>
+                <h3>OpenCTI</h3>
+                <a class="open-source-repo" href="https://github.com/OpenCTI-Platform/opencti" target="_blank" rel="noopener noreferrer">OpenCTI-Platform/opencti</a>
+              </div>
+            </div>
             <p>Documentation and Python client examples for ingestion, STIX objects, storage, and observables.</p>
             <div class="open-source-prs"><span>Pull requests</span><a href="https://github.com/OpenCTI-Platform/opencti/pull/17460" target="_blank" rel="noopener noreferrer" aria-label="OpenCTI pull request 17460">#17460</a><a href="https://github.com/OpenCTI-Platform/opencti/pull/17482" target="_blank" rel="noopener noreferrer" aria-label="OpenCTI pull request 17482">#17482</a><a href="https://github.com/OpenCTI-Platform/opencti/pull/17483" target="_blank" rel="noopener noreferrer" aria-label="OpenCTI pull request 17483">#17483</a><a href="https://github.com/OpenCTI-Platform/opencti/pull/17484" target="_blank" rel="noopener noreferrer" aria-label="OpenCTI pull request 17484">#17484</a></div>
           </li>
           <li class="open-source-item">
-            <div class="open-source-heading"><svg class="open-source-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><use href="#pr-icon"></use></svg><div><h3>PyPI Warehouse</h3><span class="open-source-repo">pypi/warehouse</span></div></div>
+            <div class="open-source-heading">
+              <img class="open-source-icon" src="assets/open-source/pypi.jpg" alt="" width="26" height="26" loading="lazy" decoding="async" />
+              <div>
+                <h3>PyPI Warehouse</h3>
+                <a class="open-source-repo" href="https://github.com/pypi/warehouse" target="_blank" rel="noopener noreferrer">pypi/warehouse</a>
+              </div>
+            </div>
             <p>Documentation for organization accounts, API tokens, Twine, keyring, and Trusted Publishing.</p>
             <div class="open-source-prs"><span>Pull requests</span><a href="https://github.com/pypi/warehouse/pull/20346" target="_blank" rel="noopener noreferrer" aria-label="PyPI Warehouse pull request 20346">#20346</a><a href="https://github.com/pypi/warehouse/pull/20352" target="_blank" rel="noopener noreferrer" aria-label="PyPI Warehouse pull request 20352">#20352</a></div>
           </li>
           <li class="open-source-item">
-            <div class="open-source-heading"><svg class="open-source-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><use href="#pr-icon"></use></svg><div><h3>OWASP Cheat Sheet Series</h3><span class="open-source-repo">OWASP/CheatSheetSeries</span></div></div>
+            <div class="open-source-heading">
+              <img class="open-source-icon" src="assets/open-source/owasp.png" alt="" width="26" height="26" loading="lazy" decoding="async" />
+              <div>
+                <h3>OWASP Cheat Sheet Series</h3>
+                <a class="open-source-repo" href="https://github.com/OWASP/CheatSheetSeries" target="_blank" rel="noopener noreferrer">OWASP/CheatSheetSeries</a>
+              </div>
+            </div>
             <p>Language and consistency improvements across security cheat sheets.</p>
             <div class="open-source-prs"><span>Pull requests</span><a href="https://github.com/OWASP/CheatSheetSeries/pull/2316" target="_blank" rel="noopener noreferrer" aria-label="OWASP Cheat Sheet Series pull request 2316">#2316</a><a href="https://github.com/OWASP/CheatSheetSeries/pull/2333" target="_blank" rel="noopener noreferrer" aria-label="OWASP Cheat Sheet Series pull request 2333">#2333</a><a href="https://github.com/OWASP/CheatSheetSeries/pull/2334" target="_blank" rel="noopener noreferrer" aria-label="OWASP Cheat Sheet Series pull request 2334">#2334</a><a href="https://github.com/OWASP/CheatSheetSeries/pull/2335" target="_blank" rel="noopener noreferrer" aria-label="OWASP Cheat Sheet Series pull request 2335">#2335</a><a href="https://github.com/OWASP/CheatSheetSeries/pull/2338" target="_blank" rel="noopener noreferrer" aria-label="OWASP Cheat Sheet Series pull request 2338">#2338</a></div>
           </li>
           <li class="open-source-item">
-            <div class="open-source-heading"><svg class="open-source-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><use href="#pr-icon"></use></svg><div><h3>Kibana</h3><span class="open-source-repo">elastic/kibana</span></div></div>
+            <div class="open-source-heading">
+              <img class="open-source-icon" src="assets/open-source/kibana.svg" alt="" width="26" height="26" loading="lazy" decoding="async" />
+              <div>
+                <h3>Kibana</h3>
+                <a class="open-source-repo" href="https://github.com/elastic/kibana" target="_blank" rel="noopener noreferrer">elastic/kibana</a>
+              </div>
+            </div>
             <p>Security Solution API guidance for exception lists linked to detection rules.</p>
             <div class="open-source-prs"><span>Pull requests</span><a href="https://github.com/elastic/kibana/pull/282198" target="_blank" rel="noopener noreferrer" aria-label="Kibana pull request 282198">#282198</a></div>
           </li>
           <li class="open-source-item">
-            <div class="open-source-heading"><svg class="open-source-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><use href="#pr-icon"></use></svg><div><h3>JupyterLab</h3><span class="open-source-repo">jupyterlab/jupyterlab</span></div></div>
+            <div class="open-source-heading">
+              <img class="open-source-icon" src="assets/open-source/jupyterlab.png" alt="" width="26" height="26" loading="lazy" decoding="async" />
+              <div>
+                <h3>JupyterLab</h3>
+                <a class="open-source-repo" href="https://github.com/jupyterlab/jupyterlab" target="_blank" rel="noopener noreferrer">jupyterlab/jupyterlab</a>
+              </div>
+            </div>
             <p>Theme-aware extension CSS guidance and file browser context-menu behavior.</p>
             <div class="open-source-prs"><span>Pull requests</span><a href="https://github.com/jupyterlab/jupyterlab/pull/19230" target="_blank" rel="noopener noreferrer" aria-label="JupyterLab pull request 19230">#19230</a><a href="https://github.com/jupyterlab/jupyterlab/pull/19282" target="_blank" rel="noopener noreferrer" aria-label="JupyterLab pull request 19282">#19282</a></div>
           </li>
           <li class="open-source-item">
-            <div class="open-source-heading"><svg class="open-source-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><use href="#pr-icon"></use></svg><div><h3>Apache Airflow</h3><span class="open-source-repo">apache/airflow</span></div></div>
+            <div class="open-source-heading">
+              <img class="open-source-icon" src="assets/open-source/airflow.svg" alt="" width="26" height="26" loading="lazy" decoding="async" />
+              <div>
+                <h3>Apache Airflow</h3>
+                <a class="open-source-repo" href="https://github.com/apache/airflow" target="_blank" rel="noopener noreferrer">apache/airflow</a>
+              </div>
+            </div>
             <p>Logging architecture documentation covering default loggers and task logging.</p>
             <div class="open-source-prs"><span>Pull requests</span><a href="https://github.com/apache/airflow/pull/70842" target="_blank" rel="noopener noreferrer" aria-label="Apache Airflow pull request 70842">#70842</a></div>
           </li>

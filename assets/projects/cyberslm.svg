@@ -1,14 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300" role="img" aria-labelledby="title desc">
-  <title id="title">CyberSLM local security workspace</title>
-  <desc id="desc">A private local model workspace pairs an analysis prompt with a shield and response outline.</desc>
-  <defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#263a53" stroke-width=".7"/></pattern></defs>
-  <rect width="520" height="300" fill="#172438"/><rect width="520" height="300" fill="url(#grid)"/>
-  <rect x="28" y="26" width="464" height="248" rx="3" fill="#ffffff" stroke="#d7dfe9"/>
-  <rect x="28" y="26" width="464" height="38" fill="#eaf0f6"/><circle cx="48" cy="45" r="4" fill="#167d8d"/><circle cx="64" cy="45" r="4" fill="#597493"/><text x="86" y="49" fill="#172438" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="1.2">CYBERSLM / LOCAL WORKSPACE</text>
-  <path d="M182 64v210" stroke="#d7dfe9"/><text x="48" y="92" fill="#245486" font-family="IBM Plex Mono,monospace" font-size="9" letter-spacing="1">SESSION</text>
-  <g fill="#46566a" font-family="DM Sans,Arial,sans-serif" font-size="12"><text x="48" y="121">Security review</text><text x="48" y="148">Model library</text><text x="48" y="175">Local files</text></g><path d="M44 105h122" stroke="#d7dfe9"/><path d="M44 132h122M44 159h122M44 186h122" stroke="#eaf0f6"/>
-  <text x="208" y="92" fill="#245486" font-family="IBM Plex Mono,monospace" font-size="9" letter-spacing="1">ANALYSIS SESSION</text>
-  <rect x="208" y="106" width="242" height="48" rx="2" fill="#eaf0f6"/><text x="222" y="127" fill="#172438" font-family="DM Sans,Arial,sans-serif" font-size="11">Review the alert evidence</text><text x="222" y="143" fill="#46566a" font-family="DM Sans,Arial,sans-serif" font-size="10">Keep analysis on this device</text>
-  <rect x="208" y="168" width="206" height="70" rx="2" fill="#f5f7fa" stroke="#d7dfe9"/><path d="M224 186h150M224 198h132M224 210h142M224 222h88" stroke="#597493" stroke-width="3" stroke-linecap="round"/>
-  <path d="M447 182l21 8v18c0 15-11 24-21 30-10-6-21-15-21-30v-18z" fill="#245486"/><path d="m437 206 7 7 14-16" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300" role="img" aria-labelledby="title description">
+  <title id="title">CyberSLM-Crypto model artifact flow</title>
+  <desc id="description">Gemma 3 4B and experimental cryptography data feed Unsloth fine-tuning. The PEFT Safetensors adapter can be merged into a Safetensors checkpoint for Transformers or Unsloth, or exported as quantized GGUF for Ollama or llama.cpp. Held-out cryptography evaluation is a release gate.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0l8 4-8 4z" fill="#597493"/>
+    </marker>
+  </defs>
+  <rect width="520" height="300" fill="#f5f7fa"/>
+  <text x="22" y="30" fill="#172438" font-family="Arial,sans-serif" font-size="19" font-weight="700">CyberSLM-Crypto model artifact flow</text>
+  <path d="M22 41H498" stroke="#d7dfe9"/>
+
+  <g fill="none" stroke="#597493" stroke-width="1.6" marker-end="url(#arrow)">
+    <path d="M127 96v12h133v12"/>
+    <path d="M393 96v12H260" marker-end="none"/>
+    <path d="M260 165v16"/>
+    <path d="M260 212v9H127v13"/>
+    <path d="M260 221h133v13"/>
+  </g>
+
+  <g stroke="#c1cfe0" stroke-width="1">
+    <rect x="22" y="56" width="210" height="40" rx="4" fill="#ffffff"/>
+    <rect x="288" y="56" width="210" height="40" rx="4" fill="#ffffff"/>
+    <rect x="107" y="120" width="306" height="45" rx="4" fill="#eaf0f6"/>
+    <rect x="107" y="181" width="306" height="31" rx="4" fill="#ffffff"/>
+    <rect x="22" y="234" width="210" height="40" rx="4" fill="#ffffff"/>
+    <rect x="288" y="234" width="210" height="40" rx="4" fill="#edf6f7" stroke="#8bbbc2"/>
+  </g>
+
+  <g text-anchor="middle" fill="#172438" font-family="Arial,sans-serif" font-size="13" font-weight="700">
+    <text x="127" y="80">Gemma 3 4B base model</text>
+    <text x="393" y="80">Experimental crypto corpus</text>
+    <text x="260" y="139">Unsloth fine-tuning</text>
+    <text x="260" y="201">Merged Safetensors checkpoint</text>
+    <text x="127" y="251">Safetensors</text>
+    <text x="393" y="251" fill="#145865">Quantized GGUF</text>
+  </g>
+  <g text-anchor="middle" fill="#46566a" font-family="Arial,sans-serif" font-size="12">
+    <text x="260" y="155">PEFT Safetensors adapter</text>
+    <text x="127" y="266">Transformers / Unsloth</text>
+    <text x="393" y="266">Ollama / llama.cpp</text>
+    <text x="260" y="292">Release gate: held-out cryptography evaluation</text>
+  </g>
 </svg>
