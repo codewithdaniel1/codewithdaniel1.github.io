@@ -347,6 +347,8 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .competition-host-logo { flex: none; display: block; object-fit: contain; border-radius: 5px; }
 .competition-host-logo--inverse { padding: 5px; background: var(--ink); }
 .competition-card h3 { margin: 0 0 14px; color: var(--ink); font: 700 24px/1.25 var(--sans); }
+.competition-placement { margin: 0 0 10px; color: var(--accent); font: 700 clamp(32px, 4vw, 44px)/1.1 var(--sans); }
+.competition-placement span { display: block; margin-top: 4px; font-size: 14px; font-weight: 600; }
 .competition-card-link { margin-top: auto; padding-top: 24px; color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .competition-writeups { max-width: 800px; }
 .competition-writeups .ctf-archive-note { margin-bottom: 26px; }
