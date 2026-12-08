@@ -342,7 +342,10 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .competition-card { display: flex; flex-direction: column; padding: 26px; border: 1px solid var(--rule); border-radius: var(--card-radius); background: var(--paper-light); }
 .competition-card:hover { background: var(--surface-muted); }
 .research-card, .ctf-ranking-panel, .ctf-event, .paper-note, .writeup-callout { border-radius: var(--card-radius); }
-.competition-card .ctf-event-date { align-self: flex-start; margin-bottom: 18px; text-align: left; }
+.competition-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.competition-card-meta .ctf-event-date { margin: 0; text-align: left; }
+.competition-host-logo { flex: none; display: block; object-fit: contain; border-radius: 5px; }
+.competition-host-logo--inverse { padding: 5px; background: var(--ink); }
 .competition-card h3 { margin: 0 0 14px; color: var(--ink); font: 700 24px/1.25 var(--sans); }
 .competition-card-link { margin-top: auto; padding-top: 24px; color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .competition-writeups { max-width: 800px; }
