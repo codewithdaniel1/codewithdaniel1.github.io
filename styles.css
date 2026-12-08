@@ -199,7 +199,12 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .badge-card-copy > span { color: var(--ink-soft); font-size: 12px; }
 .badge-card-verify { grid-column: 2; color: var(--accent); font-size: 11px; text-decoration: underline; text-underline-offset: 4px; }
 .badge-card:hover .badge-card-verify { color: var(--accent-strong); }
-.badges-all-link { margin-top: 10px; }
+.badge-gallery {
+  max-block-size: min(27rem, 75dvh);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding: 4px;
+}
 .toolkit-groups { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 28px; }
 .toolkit-group { min-width: 0; padding-top: 12px; border-top: 1px solid var(--rule); }
 .toolkit-group h3 { margin: 0 0 10px; color: var(--ink); font-size: 16px; line-height: 1.3; }
