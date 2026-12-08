@@ -166,7 +166,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .entry-list h3 a { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
 .entry-list h3 a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .entry-list p { grid-column: 1 / -1; margin: 0; font-size: 14px; }
-.entry-meta { align-self: baseline; color: var(--accent); font-size: 11px; font-weight: 500; }
+.entry-meta { align-self: baseline; color: var(--accent); font-size: 18px; font-weight: 700; line-height: 1.25; }
 .education-credentials { grid-column: 1 / -1; display: grid; gap: 12px; margin: 8px 0 0; margin-inline-start: clamp(10px, 2vw, 18px); }
 .education-credentials dt { color: var(--accent); font-size: 15px; font-weight: 700; }
 .education-credentials dd { margin: 2px 0 0; color: var(--ink-soft); font-size: 16px; line-height: 1.5; }
