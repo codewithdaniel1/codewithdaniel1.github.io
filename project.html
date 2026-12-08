@@ -13,8 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=open-source-logos" />
+  <link rel="stylesheet" href="styles.css?v=contribution-calendar" />
   <script src="script.js" defer></script>
+  <script src="github-contributions.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,8 +34,24 @@
   <main class="inner-main" id="main">
     <header class="inner-hero wrap">
       <h1>Projects<span class="period">.</span></h1>
-      <p class="lead">Explore public threat intelligence, try a NYC taxi-time estimator, or see how I profile a dataset before modeling.</p>
     </header>
+    <section class="wrap github-contributions" id="github-contributions" aria-labelledby="github-contributions-title" hidden>
+      <figure class="contribution-calendar">
+        <figcaption class="contribution-summary" id="github-contributions-title"></figcaption>
+        <div class="contribution-scroll" tabindex="0" role="region" aria-label="Scrollable GitHub contribution calendar">
+          <div class="contribution-grid"></div>
+        </div>
+        <div class="contribution-footer">
+          <a class="inline-link" href="https://github.com/codewithdaniel1#js-contribution-activity" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+          <div class="contribution-legend" aria-label="Color scale from fewer to more contributions">
+            <span>Less</span>
+            <i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i>
+            <span>More</span>
+          </div>
+        </div>
+      </figure>
+    </section>
+
     <nav class="page-nav wrap" aria-label="Jump to">
       <span>Jump to</span>
       <a href="#work">Selected work</a>
