@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-09",
+  "site": "https://codewithdaniel1.github.io",
+  "checks": [
+    {
+      "path": "/home.html",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/project.html",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/research.html",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/competition.html",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/assets/github-contributions.json",
+      "status": 200,
+      "passed": true
+    }
+  ]
+}
