@@ -1,0 +1,43 @@
+name: Record daily site health
+
+on:
+  schedule:
+    - cron: '17 7 * * *'
+      timezone: America/New_York
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-site-health
+  cancel-in-progress: false
+
+jobs:
+  site-health:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+      - name: Check the published site
+        run: python3 .github/scripts/check-site-health.py
+      - name: Record the automated report
+        env:
+          GIT_AUTHOR_NAME: Daniel Peng
+          GIT_AUTHOR_EMAIL: 55808718+codewithdaniel1@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          report=.github/site-health.json
+          git add -- "$report"
+          if git diff --cached --quiet -- "$report"; then
+            echo "The site health report is already current."
+            exit 0
+          fi
+          git commit -m "Record automated site health check"
+          git push origin HEAD:refs/heads/main
+      - name: Flag any failed checks
+        run: |
+          python3 -c 'import json, sys; report = json.load(sys.stdin); sys.exit(not all(check["passed"] for check in report["checks"]))' < .github/site-health.json

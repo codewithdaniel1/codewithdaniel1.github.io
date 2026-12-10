@@ -1,3 +1,16 @@
+if (window.location.hostname === "codewithdaniel1.github.io") {
+  const dataLayer = window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+
+  const tagManager = document.createElement("script");
+  tagManager.async = true;
+  tagManager.src = "https://www.googletagmanager.com/gtm.js?id=GTM-TGSTX2QK";
+  document.head.append(tagManager);
+}
+
 document.querySelectorAll("[data-year]").forEach((node) => {
   node.textContent = new Date().getFullYear();
 });
