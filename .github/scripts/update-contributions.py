@@ -43,7 +43,8 @@ with urlopen(request, timeout=15) as response:
 days = sorted(
     (day, parser.counts[key], level) for key, (day, level) in parser.days.items()
 )
-if not 365 <= len(days) <= 367 or any(not 0 <= level <= 4 for _, _, level in days):
+# GitHub can include up to six extra dates to start the calendar on a Sunday.
+if not 365 <= len(days) <= 373 or any(not 0 <= level <= 4 for _, _, level in days):
     raise ValueError("GitHub did not return a complete contribution calendar")
 
 start = date.fromisoformat(days[0][0])
@@ -59,3 +60,4 @@ data = {
 Path("assets/github-contributions.json").write_text(
     json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8"
 )
+print(f"Updated GitHub calendar with {sum(data['counts']):,} contributions through {days[-1][0]}")

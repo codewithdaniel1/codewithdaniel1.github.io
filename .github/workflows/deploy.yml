@@ -28,7 +28,6 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Refresh the public contribution calendar
-        continue-on-error: true
         run: python3 .github/scripts/update-contributions.py
       - name: Upload static site
         id: upload
