@@ -17,7 +17,7 @@ concurrency:
 jobs:
   package:
     permissions:
-      contents: read
+      contents: write
       pages: read
     runs-on: ubuntu-latest
     outputs:
@@ -25,10 +25,31 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          persist-credentials: ${{ github.event_name == 'schedule' && github.ref == 'refs/heads/main' }}
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Refresh the public contribution calendar
         run: python3 .github/scripts/update-contributions.py
+      - name: Commit the snapshot if the total changed
+        if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          snapshot=assets/github-contributions.json
+          previous_snapshot=$(git show "HEAD:$snapshot")
+          previous_total=$(python3 -c 'import json, sys; print(sum(json.load(sys.stdin)["counts"]))' <<< "$previous_snapshot")
+          current_total=$(python3 -c 'import json, sys; print(sum(json.load(sys.stdin)["counts"]))' < "$snapshot")
+
+          if [ "$previous_total" = "$current_total" ]; then
+            echo "Contribution total is unchanged at $current_total."
+            exit 0
+          fi
+
+          git add -- "$snapshot"
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Update GitHub contribution count to $current_total"
+          git push origin HEAD:refs/heads/main
       - name: Upload static site
         id: upload
         uses: actions/upload-pages-artifact@v3
