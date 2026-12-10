@@ -1,7 +1,32 @@
+const contributionSnapshot = "assets/github-contributions.json";
+
+async function fetchContributionCalendar(url, options) {
+  const response = await fetch(url, { cache: "no-cache", ...options });
+  if (!response.ok) throw new Error("Contribution calendar unavailable");
+  const data = await response.json();
+  if (!data.start || !Array.isArray(data.counts) || !data.counts.length ||
+      !Array.isArray(data.levels) || data.counts.length !== data.levels.length) {
+    throw new Error("Invalid contribution calendar");
+  }
+  return data;
+}
+
+async function loadContributionCalendar() {
+  if (["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname)) {
+    try {
+      return await fetchContributionCalendar(
+        `https://codewithdaniel1.github.io/${contributionSnapshot}`,
+        { credentials: "omit", signal: AbortSignal.timeout(4000) },
+      );
+    } catch {
+      // Use the checkout's snapshot when the deployed data is unavailable.
+    }
+  }
+  return fetchContributionCalendar(contributionSnapshot);
+}
+
 async function renderContributionCalendar() {
-  const response = await fetch("assets/github-contributions.json");
-  if (!response.ok) return;
-  const { start, counts, levels } = await response.json();
+  const { start, counts, levels } = await loadContributionCalendar();
 
   const calendar = document.querySelector(".github-contributions");
   const grid = calendar.querySelector(".contribution-grid");
