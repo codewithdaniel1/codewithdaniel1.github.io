@@ -31,6 +31,8 @@ Add a project showcase to `project.html`. Link directly to the source, package p
 
 Add a research topic card in `research.html`. Include the question, method/status, and a link to the paper, poster, repository, or project page. Keep lab-wide work clearly attributed to the lab.
 
+- Add the OSIRIS Research Lab interview video to the Research page once the video or its public link is available.
+
 External website links should use `target="_blank" rel="noopener noreferrer"`. Keep links within this site in the current tab by default. In BSidesNYC writeups, links open in a new tab except the back links to the competition’s writeup list.
 
 ### CTF writeups
