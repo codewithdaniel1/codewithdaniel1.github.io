@@ -158,7 +158,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .resume-sections { border-top: 1px solid var(--rule); }
 .inner-section { display: grid; grid-template-columns: 210px minmax(0,1fr); gap: 40px; padding-block: 34px; border-bottom: 1px solid var(--rule); }
 #open-source, #selected-coursework { border-bottom: 0; }
-#open-source { border-top: 1px solid var(--rule); }
+#open-source { grid-template-columns: minmax(0, 1fr); gap: 16px; border-top: 1px solid var(--rule); }
 .inner-section h2 { margin: 0; font: 700 25px/1.2 var(--sans); letter-spacing: -.025em; }
 .inner-section p { max-width: 800px; color: var(--ink-soft); }
 .inner-section p:last-child { margin-bottom: 0; }
@@ -238,12 +238,12 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .open-source-item { min-width: 0; padding: 18px 0 20px; border-bottom: 1px solid var(--rule); }
 .open-source-heading { display: flex; align-items: center; gap: 11px; }
 .open-source-icon { flex: none; object-fit: contain; border-radius: 4px; }
-.open-source-heading h3 { margin: 0; font: 600 22px/1.1 var(--sans); }
-.open-source-repo { display: inline-block; margin-top: 4px; color: var(--accent); font: 11px/1.4 var(--mono); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
-.open-source-item p { margin: 14px 0; color: var(--ink-soft); font-size: 13px; line-height: 1.55; }
+.open-source-heading h3 { margin: 0; font: 600 24px/1.1 var(--sans); }
+.open-source-repo { display: inline-block; margin-top: 4px; color: var(--accent); font: 12px/1.4 var(--mono); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.open-source-item p { margin: 14px 0; color: var(--ink-soft); font-size: 14px; line-height: 1.55; }
 .open-source-prs { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-.open-source-prs span { width: 100%; color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
-.open-source-prs a { padding: 3px 7px; border: 1px solid var(--rule); color: var(--accent); font: 12px/1.5 var(--mono); }
+.open-source-prs span { width: 100%; color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+.open-source-prs a { padding: 3px 7px; border: 1px solid var(--rule); color: var(--accent); font: 13px/1.5 var(--mono); }
 .open-source-prs a:hover { border-color: var(--accent); background: var(--surface-muted); }
 .page-actions { margin-top: 20px; gap: 10px 22px; }
 .page-actions .inline-link { font-size: 14px; overflow-wrap: anywhere; }
