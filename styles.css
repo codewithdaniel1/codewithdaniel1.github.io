@@ -198,6 +198,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .experience-role + .experience-role { padding-top: 16px; border-top: 1px solid var(--rule); }
 .experience-role-title { margin: 0; color: var(--ink-soft); font: 600 17px/1.45 var(--sans); text-wrap: initial; }
 .experience-list .experience-period { margin: 0 0 8px; color: var(--accent); font-size: 13px; }
+.experience-list .experience-location { margin: 4px 0 0; color: var(--ink-soft); font-size: 13px; }
 .experience-list h3 + .experience-period { margin-top: 6px; }
 @media screen {
   #experience .experience-roles { margin-top: 8px; gap: 12px; }
