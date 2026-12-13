@@ -1,9 +1,6 @@
 name: Record daily site health
 
 on:
-  schedule:
-    - cron: '7 6 * * *'
-      timezone: America/New_York
   workflow_dispatch:
 
 permissions:

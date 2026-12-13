@@ -3,9 +3,6 @@ name: Deploy portfolio to GitHub Pages
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: '7 8 * * *'
-      timezone: America/New_York
   workflow_dispatch:
 
 permissions: {}
@@ -17,7 +14,7 @@ concurrency:
 jobs:
   package:
     permissions:
-      contents: write
+      contents: read
       pages: read
     runs-on: ubuntu-latest
     outputs:
@@ -26,30 +23,11 @@ jobs:
       - name: Check out source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          persist-credentials: ${{ github.event_name == 'schedule' && github.ref == 'refs/heads/main' }}
+          persist-credentials: false
       - name: Configure GitHub Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - name: Refresh the public contribution calendar
         run: python3 .github/scripts/update-contributions.py
-      - name: Commit the snapshot if the total changed
-        if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
-        shell: bash
-        run: |
-          snapshot=assets/github-contributions.json
-          previous_snapshot=$(git show "HEAD:$snapshot")
-          previous_total=$(python3 -c 'import json, sys; print(sum(json.load(sys.stdin)["counts"]))' <<< "$previous_snapshot")
-          current_total=$(python3 -c 'import json, sys; print(sum(json.load(sys.stdin)["counts"]))' < "$snapshot")
-
-          if [ "$previous_total" = "$current_total" ]; then
-            echo "Contribution total is unchanged at $current_total."
-            exit 0
-          fi
-
-          git add -- "$snapshot"
-          git -c user.name='github-actions[bot]' \
-            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit -m "Update GitHub contribution count to $current_total"
-          git push origin HEAD:refs/heads/main
       - name: Upload static site
         id: upload
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
