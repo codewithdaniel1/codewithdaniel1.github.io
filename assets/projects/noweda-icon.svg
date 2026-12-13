@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 176 176">
+  <g transform="translate(18 18)">
+    <circle cx="88" cy="88" r="86" fill="#1b0b73"/>
+    <path d="M54 126V50h18l32 43V50h18v76h-18l-32-43v43z" fill="#ffffff"/>
+    <circle cx="44" cy="44" r="8" fill="#ffc928"/>
+    <circle cx="132" cy="44" r="8" fill="#ff1493"/>
+    <circle cx="44" cy="132" r="8" fill="#ff1493"/>
+    <circle cx="132" cy="132" r="8" fill="#ffc928"/>
+  </g>
+</svg>
