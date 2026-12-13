@@ -142,15 +142,20 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .competition-gallery { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: clamp(28px,6vw,72px); padding: 4px 48px 10px; }
 .competition-gallery--single { grid-template-columns: minmax(0,476px); justify-content: center; }
 .competition-photo { min-width: 0; margin: 0; }
+.competition-photo--compact { width: 100%; max-width: 240px; justify-self: center; }
 .competition-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center; background: var(--surface-muted); border-radius: var(--card-radius); }
 .competition-photo:first-child img { object-position: 38% center; }
 .competition-photo-frame { overflow: hidden; border-radius: var(--card-radius); }
 .competition-photo-frame img { border-radius: 0; transform: scale(1.08); transform-origin: center 60%; }
 .competition-photo .competition-photo-frame--no-zoom img { aspect-ratio: auto; transform: none; }
+.competition-photo-frame--team-crop { position: relative; aspect-ratio: 7 / 10; }
+.competition-photo .competition-photo-frame--team-crop img { position: absolute; top: 0; left: 0; width: 150%; max-width: none; aspect-ratio: auto; transform: translate(-2%, -28%); }
 .competition-photo figcaption { padding: 12px 4px 0; color: var(--ink-soft); font-size: 13px; line-height: 1.5; text-align: center; }
 .competition-hero { border-bottom: 1px solid var(--rule); }
 .competition-hero .section-index { margin-bottom: 18px; }
 .competition-hero .article-meta { gap: 10px 24px; font-weight: 600; }
+.competition-banner { display: grid; grid-template-columns: minmax(0, 1fr) min(22%, 240px); gap: 16px; align-items: start; margin-top: 24px; }
+.competition-banner .project-figure img { aspect-ratio: 1806 / 726; object-fit: cover; object-position: center 62%; }
 .competition-list { margin: 0 0 20px; padding-left: 21px; color: var(--ink-soft); }
 .competition-list li { padding: 5px 0; }
 .competition-list strong { color: var(--ink); }
@@ -319,6 +324,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
   .inner-hero h1 { font-size: 36px; }
   .inner-hero .lead { font-size: 16px; }
   .competition-gallery { grid-template-columns: 1fr; gap: 32px; padding: 4px 28px 2px; }
+  .competition-banner { grid-template-columns: minmax(0, 1fr); }
   .competition-photo img { aspect-ratio: 4 / 3; }
   .inner-section { grid-template-columns: 1fr; gap: 20px; padding-block: 28px; }
   .toolkit-groups { grid-template-columns: 1fr; }
