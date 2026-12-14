@@ -1,4 +1,5 @@
 const contributionSnapshot = "assets/github-contributions.json";
+const publishedContributionSnapshot = new URL(contributionSnapshot, "https://codewithdaniel1.github.io/");
 
 async function fetchContributionCalendar(url, options) {
   const response = await fetch(url, { cache: "no-cache", ...options });
@@ -12,11 +13,11 @@ async function fetchContributionCalendar(url, options) {
 }
 
 async function loadContributionCalendar() {
-  if (["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname)) {
+  if (window.location.origin !== publishedContributionSnapshot.origin) {
     try {
       return await fetchContributionCalendar(
-        `https://codewithdaniel1.github.io/${contributionSnapshot}`,
-        { credentials: "omit", signal: AbortSignal.timeout(4000) },
+        publishedContributionSnapshot,
+        { credentials: "omit", signal: AbortSignal.timeout(6000) },
       );
     } catch {
       // Use the checkout's snapshot when the deployed data is unavailable.
