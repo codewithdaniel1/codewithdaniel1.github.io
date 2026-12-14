@@ -72,6 +72,28 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .project-figure figcaption { margin-top: 8px; color: var(--ink-soft); font: 12px/1.5 var(--mono); }
 .project-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: clamp(24px,4vw,48px); }
 .project-grid .project-figure img { aspect-ratio: 16 / 10; object-fit: contain; }
+.project-preview-panel { display: grid; align-content: center; aspect-ratio: 16 / 10; padding: clamp(12px, 2vw, 24px); border: 1px solid var(--rule); border-radius: 8px; background: var(--paper-light); }
+.project-preview-panel h3 { margin: 0 0 4px; color: var(--ink); font: 700 20px/1.2 var(--sans); text-wrap: wrap; }
+.aml-chart p { margin: 0 0 16px; color: var(--ink-soft); font-size: 13px; line-height: 1.4; }
+.aml-chart table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: start; }
+.aml-chart th, .aml-chart td { padding: 8px 8px 8px 0; border-bottom: 1px solid var(--rule); text-align: start; line-height: 1.25; }
+.aml-chart th:first-child { width: 44%; }
+.aml-chart th:last-child, .aml-chart td:last-child { padding-inline-end: 0; }
+.aml-chart thead th { color: var(--ink-soft); font-size: 12px; font-weight: 600; }
+.aml-chart tbody th { color: var(--ink); font-size: 14px; font-weight: 600; }
+.aml-chart td { color: var(--accent); font: 500 13px/1.25 var(--mono); }
+.aml-chart tbody tr:last-child > * { border-bottom: 0; }
+.aml-chart meter { display: block; width: 100%; height: 5px; margin-top: 6px; appearance: none; background: var(--surface-muted); }
+.aml-chart meter::-webkit-meter-bar { border: 0; border-radius: 0; background: var(--surface-muted); }
+.aml-chart meter::-webkit-meter-optimum-value { background: var(--accent-muted); }
+.aml-chart meter::-moz-meter-bar { background: var(--accent-muted); }
+.aml-chart tbody tr:first-child meter::-webkit-meter-optimum-value { background: var(--accent); }
+.aml-chart tbody tr:first-child meter::-moz-meter-bar { background: var(--accent); }
+.model-workflow dl { margin: 12px 0 0; }
+.model-workflow dl > div { display: grid; grid-template-columns: minmax(80px, 25%) minmax(0, 1fr); gap: 10px; padding-block: 8px; border-top: 1px solid var(--rule); }
+.model-workflow dt { color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1.5; }
+.model-workflow dd { margin: 0; color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
+.model-workflow strong { color: var(--accent); font-weight: 600; }
 .project-grid article { display: grid; grid-template-rows: subgrid; grid-row: span 4; padding-block: 24px; border-top: 1px solid var(--rule); }
 .project-grid article:nth-child(-n+2) { padding-top: 0; border-top: 0; }
 .project-grid h2 { margin: 0 0 6px; font-size: 26px; line-height: 1.2; }

@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=aligned-project-previews" />
+  <link rel="stylesheet" href="styles.css?v=project-preview-panels" />
   <script src="script.js" defer></script>
   <script src="github-contributions.js?v=published-snapshot" defer></script>
 </head>
@@ -89,7 +89,32 @@
           <h2 id="aml-title">Explainable AML Modeling</h2>
           <p>Compare three classifiers for prioritizing Anti-Money Laundering transactions using rule, anomaly, and account-network signals.</p>
           <figure class="project-figure">
-            <img src="assets/projects/aml-model-performance.webp" width="1280" height="800" alt="Precision and recall on synthetic test data. XGBoost reached 96.6% precision and 98.0% recall. Explainable Boosting Machine reached 81.5% precision and 65.9% recall. Logistic regression reached 44.2% precision and 29.8% recall." loading="lazy" decoding="async" />
+            <div class="project-preview-panel aml-chart">
+              <h3 id="aml-chart-title">Model performance</h3>
+              <p id="aml-chart-context">Held-out test set · Synthetic SAML-D transactions</p>
+              <table aria-labelledby="aml-chart-title" aria-describedby="aml-chart-context">
+                <thead>
+                  <tr><th scope="col">Model</th><th scope="col">Precision</th><th scope="col">Recall</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">XGBoost</th>
+                    <td>96.6%<meter aria-hidden="true" max="100" value="96.6"></meter></td>
+                    <td>98.0%<meter aria-hidden="true" max="100" value="98"></meter></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Explainable Boosting Machine</th>
+                    <td>81.5%<meter aria-hidden="true" max="100" value="81.5"></meter></td>
+                    <td>65.9%<meter aria-hidden="true" max="100" value="65.9"></meter></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Logistic regression</th>
+                    <td>44.2%<meter aria-hidden="true" max="100" value="44.2"></meter></td>
+                    <td>29.8%<meter aria-hidden="true" max="100" value="29.8"></meter></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             <figcaption>XGBoost caught 1,650 of 1,683 labeled positives with 58 false alerts. <a class="inline-link" href="https://github.com/codewithdaniel1/Explainable-AML-Transaction-Monitoring/blob/main/docs/TECHNICAL_REPORT.md#stage-3-compare-three-risk-prioritization-models" target="_blank" rel="noopener noreferrer">See the test results</a>.</figcaption>
           </figure>
           <div class="project-actions">
@@ -123,8 +148,20 @@
           <h2 id="cyberslm-title">CyberSLM</h2>
           <p>An applied cryptography model project with a fine-tuning pipeline and portable artifacts for Transformers and local runtimes.</p>
           <figure class="project-figure">
-            <img src="assets/projects/cyberslm.svg?v=architecture" width="520" height="300" alt="Experimental cryptography data and Gemma 3 4B feed Unsloth fine-tuning. The resulting adapter is merged into Safetensors with a GGUF export path for local runtimes." loading="lazy" decoding="async" />
-            <figcaption><a class="inline-link" href="https://github.com/codewithdaniel1/CyberSLM#artifact-flow" target="_blank" rel="noopener noreferrer">Model artifact flow</a> from fine-tuning to portable checkpoints.</figcaption>
+            <div class="project-preview-panel model-workflow">
+              <h3>Model workflow</h3>
+              <dl>
+                <div><dt>Inputs</dt><dd>Gemma 3 4B and an experimental cryptography corpus</dd></div>
+                <div><dt>Fine-tuning</dt><dd>Unsloth trains a PEFT adapter saved in Safetensors format</dd></div>
+                <div><dt>Checkpoint</dt><dd>Merge the adapter with the base model</dd></div>
+                <div>
+                  <dt>Exports</dt>
+                  <dd><strong>Safetensors</strong> for Transformers and Unsloth<br /><strong>Quantized GGUF</strong> for Ollama and llama.cpp</dd>
+                </div>
+                <div><dt>Release check</dt><dd>Evaluate on held-out cryptography tasks</dd></div>
+              </dl>
+            </div>
+            <figcaption><a class="inline-link" href="https://github.com/codewithdaniel1/CyberSLM#artifact-flow" target="_blank" rel="noopener noreferrer">See the artifact flow on GitHub</a>.</figcaption>
           </figure>
           <div class="project-actions">
             <a class="under-link" href="https://github.com/codewithdaniel1/CyberSLM" target="_blank" rel="noopener noreferrer">View CyberSLM on GitHub</a>
