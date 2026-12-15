@@ -193,6 +193,22 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .section-content { min-width: 0; }
 .course-group + .course-group { margin-top: 28px; }
 .course-group h3 { margin: 0 0 10px; color: var(--ink); font: 600 24px/1.2 var(--sans); text-wrap: initial; }
+.research-interview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(38%, 280px);
+  align-items: start;
+  gap: clamp(20px, 3vw, 36px);
+}
+.research-interview video {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border: 1px solid var(--rule);
+  border-radius: var(--card-radius);
+  background: var(--surface-muted);
+}
 .course-list { list-style: none; margin: 0; padding: 0; }
 .course-list li { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; padding-block: 8px; border-top: 1px solid var(--rule); color: var(--ink-soft); }
 .course-labels { display: inline-flex; flex-wrap: wrap; gap: 5px; }
@@ -313,6 +329,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
   .entry-list p { margin-top: 8px; }
 }
 @media (max-width: 600px) {
+  .research-interview { grid-template-columns: 1fr; }
   .badge-card-copy strong { overflow-wrap: anywhere; }
   :root { scroll-padding-top: 132px; }
   .wrap { width: calc(100% - 40px); }
