@@ -88,3 +88,17 @@ The CTFtime team profile is the source for current team standings and event resu
 3. The live address is `https://codewithdaniel1.github.io/`.
 
 The workflow runs on every push to `main` and can also be started manually from the **Actions** tab. Pages must be configured to use **GitHub Actions** as the deployment source.
+
+### Portfolio PDF
+
+Each deployment generates `assets/daniel-peng-portfolio.pdf` from the site's authored HTML after refreshing the GitHub contribution count. The homepage links to the generated file. The PDF includes the portfolio, coursework, competition pages, and challenge writeups. Videos and supporting downloads are linked from the PDF. Redirects, templates, and mirrored challenge assets are outside its contents.
+
+To build the same PDF locally with Python 3.9+ and Chrome installed, run:
+
+```sh
+python3 -m venv /tmp/personal-website-pdf
+/tmp/personal-website-pdf/bin/python -m pip install beautifulsoup4==4.14.3
+/tmp/personal-website-pdf/bin/python .github/scripts/build-portfolio-pdf.py
+```
+
+Use `--chrome` if your browser executable is in a different location. The PDF is generated for the deployment and excluded from Git.
