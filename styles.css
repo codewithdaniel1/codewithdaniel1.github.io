@@ -59,13 +59,12 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .portfolio-download {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  margin-top: 12px;
-  padding-inline: 14px;
-  border-radius: 8px;
+  min-height: 24px;
+  padding-inline: 6px;
+  border-radius: 4px;
   background: var(--accent);
   color: var(--paper-light);
-  font-size: 14px;
+  font-size: 11px;
   font-weight: 600;
 }
 .portfolio-download:hover { background: var(--accent-strong); color: var(--paper-light); }
@@ -170,7 +169,8 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .about-section p { max-width: 750px; color: var(--ink-soft); }
 .site-footer { border-top: 1px solid var(--rule); background: var(--paper); }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 76px; padding-block: 16px; color: var(--ink-soft); font-size: 12px; }
-.footer-inner a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.footer-credit { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.footer-inner > a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
 .inner-main { padding-block: 48px 64px; }
 .inner-hero { padding-bottom: 28px; }
 .inner-hero h1 { margin: 0 0 16px; font: 700 clamp(36px,5vw,58px)/1.1 var(--sans); letter-spacing: -.035em; overflow-wrap: anywhere; }
