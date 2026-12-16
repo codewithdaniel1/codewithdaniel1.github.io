@@ -305,6 +305,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
 }
 .toolkit-groups { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 28px; }
 .toolkit-group { min-width: 0; padding-top: 12px; border-top: 1px solid var(--rule); }
+.toolkit-group-wide { grid-column: 1 / -1; }
 .toolkit-group h3 { margin: 0 0 10px; color: var(--ink); font-size: 16px; line-height: 1.3; }
 .toolkit-skills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .toolkit-skills li { padding: 3px 7px; border: 1px solid var(--rule); color: var(--ink-soft); font-size: 13px; line-height: 1.4; }
