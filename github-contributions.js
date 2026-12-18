@@ -26,6 +26,32 @@ async function loadContributionCalendar() {
   return fetchContributionCalendar(contributionSnapshot);
 }
 
+function addContributionTooltip(calendar, grid) {
+  const tooltip = document.createElement("div");
+  tooltip.className = "contribution-tooltip";
+  tooltip.hidden = true;
+  tooltip.setAttribute("aria-hidden", "true");
+  calendar.append(tooltip);
+
+  const hide = () => { tooltip.hidden = true; };
+  grid.addEventListener("pointerover", (event) => {
+    const cell = event.target.closest(".contribution-day");
+    if (!cell || event.pointerType === "touch") return;
+
+    tooltip.textContent = cell.getAttribute("aria-label");
+    tooltip.hidden = false;
+    const day = cell.getBoundingClientRect();
+    const { width, height } = tooltip.getBoundingClientRect();
+    const space = 8;
+    const left = day.left + (day.width - width) / 2;
+    tooltip.style.left = `${Math.max(space, Math.min(left, document.documentElement.clientWidth - width - space))}px`;
+    tooltip.style.top = `${day.top >= height + space * 2 ? day.top - height - space : day.bottom + space}px`;
+  });
+  grid.addEventListener("pointerout", hide);
+  window.addEventListener("scroll", hide, { capture: true, passive: true });
+  window.addEventListener("resize", hide);
+}
+
 async function renderContributionCalendar() {
   const { start, counts, levels } = await loadContributionCalendar();
 
@@ -64,7 +90,8 @@ async function renderContributionCalendar() {
     cell.dataset.level = levels[index];
     cell.style.gridColumn = column;
     cell.style.gridRow = day.getUTCDay() + 2;
-    cell.title = `${count} ${count === 1 ? "contribution" : "contributions"} on ${dates.format(day)}`;
+    cell.setAttribute("role", "img");
+    cell.setAttribute("aria-label", `${count} ${count === 1 ? "contribution" : "contributions"} on ${dates.format(day)}`);
     days.append(cell);
   });
 
@@ -72,6 +99,7 @@ async function renderContributionCalendar() {
   calendar.querySelector(".contribution-summary").textContent =
     `${total.toLocaleString("en-US")} GitHub contributions in the last year`;
   grid.append(days);
+  addContributionTooltip(calendar, grid);
   calendar.hidden = false;
 }
 
