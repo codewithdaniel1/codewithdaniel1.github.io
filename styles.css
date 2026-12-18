@@ -59,12 +59,12 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .portfolio-download {
   display: inline-flex;
   align-items: center;
-  min-height: 24px;
-  padding-inline: 6px;
-  border-radius: 4px;
+  min-height: 20px;
+  padding-inline: 4px;
+  border-radius: 3px;
   background: var(--accent);
   color: var(--paper-light);
-  font-size: 11px;
+  font-size: 9px;
   font-weight: 600;
 }
 .portfolio-download:hover { background: var(--accent-strong); color: var(--paper-light); }

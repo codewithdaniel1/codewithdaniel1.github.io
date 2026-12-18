@@ -27,13 +27,13 @@ PRINT_CSS = """
   @bottom-left { content: "Daniel Peng | Website portfolio"; color: #46566a; font: 9pt Arial; }
   @bottom-right { content: counter(page) " / " counter(pages); color: #46566a; font: 9pt Arial; }
 }
-body { margin: 0; font: 11pt/1.48 Arial, sans-serif; color: #172438; overflow-wrap: anywhere; }
+body { margin: 0; font: 11pt/1.44 Arial, sans-serif; color: #172438; overflow-wrap: anywhere; }
 h1, h2, h3, h4 { line-height: 1.16; break-after: avoid; }
 h1 { font-size: 28pt; margin: 10pt 0; }
-h2 { font-size: 17pt; margin: 15pt 0 7pt; }
+h2 { font-size: 17pt; margin: 12pt 0 6pt; }
 h3 { font-size: 13pt; margin: 11pt 0 5pt; }
 h4 { font-size: 11pt; margin: 9pt 0 4pt; }
-p { margin: 0 0 8pt; }
+p { margin: 0 0 7pt; }
 p, li { widows: 3; orphans: 3; }
 a { color: #245486; text-underline-offset: 2px; }
 ul, ol { margin: 4pt 0 9pt; padding-inline-start: 20pt; }
@@ -41,7 +41,7 @@ li { margin-block: 3pt; }
 dt { color: #245486; font-weight: bold; }
 dd { margin: 2pt 0 7pt 13pt; }
 code, pre { font-family: "Liberation Mono", Menlo, monospace; font-size: 9pt; }
-pre { white-space: pre-wrap; border-left: 2px solid #7994b0; padding: 6pt 9pt; }
+pre { white-space: pre-wrap; border-left: 2px solid #7994b0; margin: 5pt 0; padding: 4pt 9pt; }
 blockquote { margin: 8pt 0; padding-left: 12pt; border-left: 2px solid #7994b0; }
 table { width: 100%; border-collapse: collapse; margin: 6pt 0 9pt; }
 th, td { padding: 4pt 6pt; text-align: left; border-bottom: 1px solid #d7dfe9; }
@@ -70,6 +70,10 @@ hr { border: 0; border-top: 1px solid #d7dfe9; }
 .badge-card img { width: 26pt; height: 26pt; }
 .badge-card-copy > span { display: block; }
 .badge-card-verify { margin-left: auto; font-size: 9pt; }
+.toolkit-group { break-inside: avoid; }
+.toolkit-skills { list-style: none; padding: 0; }
+.toolkit-skills li { display: inline; }
+.toolkit-skills li + li::before { content: " · "; color: #46566a; }
 .research-media { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; max-width: 3.8in; }
 .snapshot-media > a { display: block; }
 .ctf-event-date, .competition-placement, .ctf-event-context, .entry-meta { display: block; }
