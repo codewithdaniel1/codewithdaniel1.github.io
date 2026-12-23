@@ -208,6 +208,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
   border-bottom: 0;
 }
 .inner-section h2 { margin: 0; font: 700 25px/1.2 var(--sans); letter-spacing: -.025em; }
+.section-more-link { display: inline-block; margin-top: 4px; font-size: 14px; }
 .inner-section p { max-width: 800px; color: var(--ink-soft); }
 .inner-section p:last-child { margin-bottom: 0; }
 .section-content { min-width: 0; }
