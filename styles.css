@@ -311,8 +311,14 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .toolkit-group h3 { margin: 0 0 10px; color: var(--ink); font-size: 16px; line-height: 1.3; }
 .toolkit-skills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .toolkit-skills li { padding: 3px 7px; border: 1px solid var(--rule); color: var(--ink-soft); font-size: 13px; line-height: 1.4; }
-.open-source-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 26px; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--rule); list-style: none; }
-.open-source-item { min-width: 0; padding: 18px 0 20px; border-bottom: 1px solid var(--rule); }
+.open-source-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(14px, 2vw, 24px); margin: 24px 0 0; padding: 0; list-style: none; }
+.open-source-item {
+  min-width: 0;
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid var(--rule);
+  border-radius: var(--card-radius);
+  background: var(--paper-light);
+}
 .open-source-heading { display: flex; align-items: center; gap: 11px; }
 .open-source-icon { flex: none; object-fit: contain; border-radius: 4px; }
 .open-source-heading h3 { margin: 0; font: 600 24px/1.1 var(--sans); }
@@ -360,7 +366,6 @@ h1, h2, h3, h4 { text-wrap: balance; }
   .entry-list li { display: block; }
   .badge-card { grid-template-columns: minmax(0,1fr); gap: 12px; }
   .badge-card-verify { grid-column: 1; }
-  .open-source-list { gap: 0 18px; }
   .entry-meta { display: block; margin: 8px 0; }
   .entry-list p { margin-top: 8px; }
 }
