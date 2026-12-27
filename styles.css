@@ -31,9 +31,10 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .skip-link:focus { transform: translateY(0); }
 .site-header { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid var(--rule); background: var(--paper-light); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; }
-.brand { display: inline-flex; align-items: baseline; gap: 12px; white-space: nowrap; }
-.brand-mark { color: var(--accent); font: 600 33px/.8 var(--sans); letter-spacing: -.08em; }
-.brand-period, .period, .heading-accent { color: var(--accent-strong); }
+.brand { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.brand-mark { flex: none; }
+.brand-period { color: #5782b0; }
+.period, .heading-accent { color: var(--accent-strong); }
 .brand-name { font-size: 14px; font-weight: 700; }
 .site-nav { display: flex; align-items: center; gap: 27px; font-size: 14px; font-weight: 600; }
 .site-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 4px; border-bottom: 2px solid transparent; }

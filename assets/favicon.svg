@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#f5f7fa" />
-  <text x="32" y="43" text-anchor="middle" fill="#245486" font-family="Arial, sans-serif" font-size="39" font-weight="700" letter-spacing="-2">dp<tspan fill="#183e69">.</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect x="7" y="35" width="57" height="57" rx="12" fill="#245486"/>
+  <rect x="52" y="12" width="39" height="39" rx="8.2" fill="#5782b0"/>
+  <rect x="70" y="69" width="23" height="23" rx="4.8" fill="#94b6d7"/>
 </svg>
